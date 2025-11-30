@@ -1,0 +1,17 @@
+Failure # 1 (occurred at 2025-11-28_12-24-47)
+[36mray::ImplicitFunc.train()[39m (pid=10464, ip=10.8.11.8, actor_id=efa09a9a4f1c8a6bad1da49a01000000, repr=train_model)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/trainable.py", line 330, in train
+    raise skipped from exception_cause(skipped)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/air/_internal/util.py", line 107, in run
+    self._ret = self._target(*self._args, **self._kwargs)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/function_trainable.py", line 45, in <lambda>
+    training_func=lambda: self._trainable_func(self.config),
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/function_trainable.py", line 261, in _trainable_func
+    output = fn()
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/train_model.py", line 31, in train_model
+    x_sample, y_sample, X_test, y_test = data_module.data_generator.load_data()
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/data.py", line 21, in load_data
+    x_sample = np.load(x_path)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/numpy/lib/npyio.py", line 405, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: '/ocean/projects/cis250093p/yma7/11_24_sg_pca/Dataset/Co2_Saturation/pre_latent_t{t:02d}.npy'

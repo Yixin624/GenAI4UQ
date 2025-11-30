@@ -1,0 +1,9 @@
+{
+  "batch_size": 32,
+  "dropout_rate": 0.04599056184031941,
+  "lr": 0.001020585632857006,
+  "max_epochs": 1000,
+  "n_hidden_layers": 2,
+  "n_neurons": 64,
+  "savedir": "/ocean/projects/cis250093p/yma7/11_24_sg_pca/Results/t00"
+}

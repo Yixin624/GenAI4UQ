@@ -1,0 +1,15 @@
+Failure # 1 (occurred at 2025-11-24_15-03-40)
+[36mray::ImplicitFunc.train()[39m (pid=13755, ip=10.8.11.11, actor_id=05863f68b6aedcdeada087a701000000, repr=train_model)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/trainable.py", line 330, in train
+    raise skipped from exception_cause(skipped)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/air/_internal/util.py", line 107, in run
+    self._ret = self._target(*self._args, **self._kwargs)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/function_trainable.py", line 45, in <lambda>
+    training_func=lambda: self._trainable_func(self.config),
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/function_trainable.py", line 261, in _trainable_func
+    output = fn()
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/train_model.py", line 31, in train_model
+    x_sample, y_sample, X_test, y_test = data_module.data_generator.load_data()
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/data.py", line 19, in load_data
+    x_path = os.path.join(current_dir, self.config.X_SAMPLE_PATH)
+AttributeError: 'Config' object has no attribute 'X_SAMPLE_PATH'

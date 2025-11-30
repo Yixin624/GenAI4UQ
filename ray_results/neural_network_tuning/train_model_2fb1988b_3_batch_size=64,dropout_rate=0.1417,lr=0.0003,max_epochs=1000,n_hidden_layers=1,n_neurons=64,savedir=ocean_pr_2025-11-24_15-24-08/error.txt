@@ -1,0 +1,17 @@
+Failure # 1 (occurred at 2025-11-24_15-24-14)
+[36mray::ImplicitFunc.train()[39m (pid=25975, ip=10.8.11.11, actor_id=35c2de92727d467dc3d9793001000000, repr=train_model)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/trainable.py", line 330, in train
+    raise skipped from exception_cause(skipped)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/air/_internal/util.py", line 107, in run
+    self._ret = self._target(*self._args, **self._kwargs)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/function_trainable.py", line 45, in <lambda>
+    training_func=lambda: self._trainable_func(self.config),
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/function_trainable.py", line 261, in _trainable_func
+    output = fn()
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/train_model.py", line 58, in train_model
+    xTrain = ode_utils.Gen_labeled_data(
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/utils.py", line 77, in Gen_labeled_data
+    x_temp = self.solve_ode(t_vec, it_zt, y_sample, x_sample, it_y0, Config.TIME_STEPS, y_var_new)
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/utils.py", line 44, in solve_ode
+    log_weight_likelihood = torch.sum(-0.5 * ((y0_test[:, None, :] - y_sample[None, :, :]) ** 2) / y_var_new, dim=2)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.62 GiB. GPU 0 has a total capacity of 31.73 GiB of which 2.02 GiB is free. Process 16671 has 29.37 GiB memory in use. Including non-PyTorch memory, this process has 348.00 MiB memory in use. Of the allocated memory 29.66 MiB is allocated by PyTorch, and 12.34 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

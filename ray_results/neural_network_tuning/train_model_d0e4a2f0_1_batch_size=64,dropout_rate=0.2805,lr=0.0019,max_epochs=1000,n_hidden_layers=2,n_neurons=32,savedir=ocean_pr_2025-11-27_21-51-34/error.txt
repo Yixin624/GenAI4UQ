@@ -1,0 +1,19 @@
+Failure # 1 (occurred at 2025-11-27_21-51-39)
+[36mray::ImplicitFunc.train()[39m (pid=43056, ip=10.8.10.252, actor_id=a479cfe7ef4dfd19107a2e4b01000000, repr=train_model)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/trainable.py", line 330, in train
+    raise skipped from exception_cause(skipped)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/air/_internal/util.py", line 107, in run
+    self._ret = self._target(*self._args, **self._kwargs)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/function_trainable.py", line 45, in <lambda>
+    training_func=lambda: self._trainable_func(self.config),
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/function_trainable.py", line 261, in _trainable_func
+    output = fn()
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/train_model.py", line 58, in train_model
+    xTrain = ode_utils.Gen_labeled_data(
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/utils.py", line 77, in Gen_labeled_data
+    x_temp = self.solve_ode(t_vec, it_zt, y_sample, x_sample, it_y0, Config.TIME_STEPS, y_var_new)
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/utils.py", line 51, in solve_ode
+    log_weight_gauss = torch.sum(-0.5 * ((zt[:, None, :] - self.cond_alpha(t,dt) * x_sample[None, :, :]) ** 2) / self.cond_beta2(t,dt), dim=2)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/torch/_tensor.py", line 39, in wrapped
+    return f(*args, **kwargs)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 742.00 MiB. GPU 0 has a total capacity of 31.73 GiB of which 158.44 MiB is free. Process 40310 has 29.37 GiB memory in use. Including non-PyTorch memory, this process has 2.21 GiB memory in use. Of the allocated memory 1.62 GiB is allocated by PyTorch, and 236.00 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

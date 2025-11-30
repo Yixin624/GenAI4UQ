@@ -1,0 +1,11 @@
+{
+  "batch_size": 64,
+  "dropout_rate": 0.07011269108551826,
+  "lr": 0.001687764790195934,
+  "max_epochs": 1000,
+  "n_hidden_layers": 2,
+  "n_neurons": 128,
+  "savedir": "/ocean/projects/cis250093p/yma7/11_24_sg_pca/Results/t08",
+  "x_sample_path": "Dataset/Co2_Saturation/sat_latent_t08.npy",
+  "y_sample_path": "Dataset/Co2_Saturation/sat_observation_t08.npy"
+}

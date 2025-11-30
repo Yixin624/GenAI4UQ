@@ -1,0 +1,24 @@
+Failure # 1 (occurred at 2025-11-24_15-39-30)
+[36mray::ImplicitFunc.train()[39m (pid=16671, ip=10.8.11.11, actor_id=857a807d3843fd3c74474d7f01000000, repr=train_model)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/trainable.py", line 330, in train
+    raise skipped from exception_cause(skipped)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/air/_internal/util.py", line 107, in run
+    self._ret = self._target(*self._args, **self._kwargs)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/function_trainable.py", line 45, in <lambda>
+    training_func=lambda: self._trainable_func(self.config),
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/ray/tune/trainable/function_trainable.py", line 261, in _trainable_func
+    output = fn()
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/train_model.py", line 84, in train_model
+    save_data(savedir, all_data)
+  File "/ocean/projects/cis250093p/yma7/11_24_sg_pca/utils.py", line 17, in save_data
+    np.savez(
+  File "<__array_function__ internals>", line 180, in savez
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/numpy/lib/npyio.py", line 615, in savez
+    _savez(file, args, kwds, False)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/numpy/lib/npyio.py", line 712, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/site-packages/numpy/lib/npyio.py", line 103, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+  File "/jet/home/yma7/.conda/envs/genai4uq/lib/python3.10/zipfile.py", line 1254, in __init__
+    self.fp = io.open(file, filemode)
+PermissionError: [Errno 13] Permission denied: '/ocean/projects/cis250093p/yma7/11_24_sg_pca/Results/t00/training_data.npz'
