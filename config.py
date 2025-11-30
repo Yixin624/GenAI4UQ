@@ -5,7 +5,7 @@ class Config:
 
     DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
     
-    latent_dim = 20
+    latent_dim = 70
     USE_GPU = True
     if USE_GPU and torch.cuda.is_available():
         RESOURCES_PER_TRIAL = {"gpu": 1} 
