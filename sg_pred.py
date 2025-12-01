@@ -211,10 +211,6 @@ def reconstruct_from_pca(latent_ensemble, scaler, pca, img_shape=(64, 128)):
     return X.reshape(N, *img_shape)
 
 def main():
-    # Define cases
-    cases = [346, 58, 113, 401, 260]
-    field_r2_list = []
-    # Set device
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f"Using device: {device}")
 
@@ -223,63 +219,65 @@ def main():
     train_size = int(0.9 * len(data_ori))
 
     scaler = load('Results/scaler.joblib')
-    pca = load('Results/pca_pres.joblib')
+    pca = load('Results/pca_pres.joblib')   
     print("Scaler and PCA model loaded successfully")
 
+    y_reconstruction = np.load("Results/reconstructed_data.npy")
 
-    for i, case in enumerate(cases):  # Loop through each case
-        print(f"Processing case {case}...")
+    ensemble_dir = os.path.join("Results", "EnsembleForecasts")
+    npy_files = sorted(
+        f for f in os.listdir(ensemble_dir)
+        if f.endswith(".npy")
+    )
+    print("Found ensemble files:", npy_files)
 
-        # Load ensemble latent codes
-        latent_ensemble_path = f'Results/EnsembleForecasts/obs_{case}_2000_ensemble_predictions_case_{i + 1}.npy'
+    field_r2_list = []
+    obs_indices = []
+
+    for i, fname in enumerate(npy_files):
+        base = os.path.splitext(fname)[0]
+        parts = base.split("_")
+        obs_idx = int(parts[1])     
+
+        print(f"\nProcessing obs index {obs_idx} (file {fname})...")
+
+        latent_ensemble_path = os.path.join(ensemble_dir, fname)
         latent_ensemble = np.load(latent_ensemble_path)
-        print(f"Loaded ensemble latent codes shape for case {case}: {latent_ensemble.shape}")
+        print(f"Loaded ensemble latent codes shape: {latent_ensemble.shape}")
 
-        # Prepare test data
-        # test_data = y[train_size:][case]
-        # test_data = np.expand_dims(test_data, axis=0)  # Add batch dimension
-
-        # Generate ensemble predictions using PCA
-        print(f"Generating ensemble predictions for case {case} with PCA...")
+        print("Reconstructing ensemble predictions with PCA...")
         ensemble_predictions = reconstruct_from_pca(
             latent_ensemble, scaler, pca, img_shape=(64, 128)
         )
 
-
-        # Save predictions
-        predictions_path = f'Results/Pres_ensemble_predictions_case_{i + 1}.npy'
-        np.save(predictions_path, ensemble_predictions)
-        print(f"Ensemble predictions for case {case} saved at {predictions_path}.")
-        print(f"Ensemble predictions shape: {ensemble_predictions.shape}")
-
-        # Post-processing and plotting
-        y_ori = data_ori[train_size:][case]
-        y_pred = np.mean(ensemble_predictions, axis=0)
-        y_reconstruction = np.load("Results/reconstructed_data.npy")
-        y_recons = y_reconstruction[train_size:][case]
+        y_ori = data_ori[train_size:][obs_idx]             
+        y_pred = np.mean(ensemble_predictions, axis=0)     
+        y_recons = y_reconstruction[train_size:][obs_idx]  
 
         y_true_flat = y_ori.reshape(-1)
         y_pred_flat = y_pred.reshape(-1)
         r2_field = r2_score(y_true_flat, y_pred_flat)
         field_r2_list.append(r2_field)
-        print(f"[Sg] Case {case}: decoded full-field R^2 = {r2_field:.4f}")
+        obs_indices.append(obs_idx)
+        print(f"[Sg] obs {obs_idx}: decoded full-field R^2 = {r2_field:.4f}")
 
-        # Plot the results
-        print(f"Plotting results for case {case}...")
-        plot_samples(y_ori, y_recons, y_pred, case)
+        print(f"Plotting results for obs {obs_idx}...")
+        plot_samples(y_ori, y_recons, y_pred, obs_idx)
 
     plt.figure(figsize=(6, 4))
-    case_labels = [str(c) for c in cases]
+    case_labels = [str(o) for o in obs_indices]
     plt.bar(case_labels, field_r2_list)
-    plt.xlabel("Case index")
+    plt.xlabel("Observation index")
     plt.ylabel("Full-field R$^2$")
-    plt.title("Decoded full-field R$^2$ per case (Sg)")
+    plt.title("Decoded full-field R$^2$ per obs (Sg)")
     plt.ylim(0.0, 1.0)
     plt.tight_layout()
-    plt.savefig("Results/Sg_full_field_R2_per_case.png",
+    plt.savefig("Results/Sg_full_field_R2_per_obs.png",
                 dpi=300, bbox_inches='tight')
     plt.close()
-    print("Processing completed for all cases.")
+
+    print("Processing completed for all ensemble files.")
+
 
 
 
