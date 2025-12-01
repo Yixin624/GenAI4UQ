@@ -5,7 +5,7 @@ class Config:
 
     DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
     
-    latent_dim = 70
+
     USE_GPU = True
     if USE_GPU and torch.cuda.is_available():
         RESOURCES_PER_TRIAL = {"gpu": 1} 
@@ -43,11 +43,13 @@ class Config:
     USE_SYNTHETIC_DATA = False  # Set False to use custom dataset
 
     # [REQUIRED] Data paths (required if USE_SYNTHETIC_DATA = False) Put your data into the Dataset directory
-    X_SAMPLE_PATH = 'Dataset/Co2_Saturation/sg_latent.npy'          # Predicted Variables (X)
+    X_SAMPLE_PATH = 'Dataset/Co2_Saturation/sg_latent.npy'         
     Y_SAMPLE_PATH = 'Dataset/Co2_Saturation/sg_observation.npy'
+    # X_SAMPLE_PATH = 'Dataset/Co2_Pressure/pre_latent.npy'          
+    # Y_SAMPLE_PATH = 'Dataset/Co2_Pressure/pre_observation.npy'
     # X_SAMPLE_PATH = 'Dataset/ELM/InputPara.npy'   # Model parameters (X)
     # Y_SAMPLE_PATH = 'Dataset/ELM/Observations.npy'     # Observations (Y)
 
-
+    latent_dim = 50
 
 

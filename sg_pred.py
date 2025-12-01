@@ -8,6 +8,7 @@ from sklearn.preprocessing import MinMaxScaler
 from joblib import load
 import matplotlib.pyplot as plt
 import os
+from sklearn.metrics import r2_score
 
 class PressureDataset(Dataset):
     def __init__(self, data):
@@ -211,11 +212,15 @@ def reconstruct_from_pca(latent_ensemble, scaler, pca, img_shape=(64, 128)):
 
 def main():
     # Define cases
-    cases = [8, 12, 49]
-
+    cases = [346, 58, 113, 401, 260]
+    field_r2_list = []
     # Set device
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f"Using device: {device}")
+
+    print("Loading original data for plotting...")
+    data_ori = torch.load("Dataset/sg_train_u.pt").numpy()[:, :64, :128, -1]
+    train_size = int(0.9 * len(data_ori))
 
     scaler = load('Results/scaler.joblib')
     pca = load('Results/pca_pres.joblib')
@@ -226,13 +231,13 @@ def main():
         print(f"Processing case {case}...")
 
         # Load ensemble latent codes
-        latent_ensemble_path = f'Results/EnsembleForecasts/obs_{case}_2000_ensemble_predictions_case_{case + 1}.npy'
+        latent_ensemble_path = f'Results/EnsembleForecasts/obs_{case}_2000_ensemble_predictions_case_{i + 1}.npy'
         latent_ensemble = np.load(latent_ensemble_path)
         print(f"Loaded ensemble latent codes shape for case {case}: {latent_ensemble.shape}")
 
         # Prepare test data
-        test_data = y[train_size:][case]
-        test_data = np.expand_dims(test_data, axis=0)  # Add batch dimension
+        # test_data = y[train_size:][case]
+        # test_data = np.expand_dims(test_data, axis=0)  # Add batch dimension
 
         # Generate ensemble predictions using PCA
         print(f"Generating ensemble predictions for case {case} with PCA...")
@@ -253,10 +258,27 @@ def main():
         y_reconstruction = np.load("Results/reconstructed_data.npy")
         y_recons = y_reconstruction[train_size:][case]
 
+        y_true_flat = y_ori.reshape(-1)
+        y_pred_flat = y_pred.reshape(-1)
+        r2_field = r2_score(y_true_flat, y_pred_flat)
+        field_r2_list.append(r2_field)
+        print(f"[Sg] Case {case}: decoded full-field R^2 = {r2_field:.4f}")
+
         # Plot the results
         print(f"Plotting results for case {case}...")
         plot_samples(y_ori, y_recons, y_pred, case)
 
+    plt.figure(figsize=(6, 4))
+    case_labels = [str(c) for c in cases]
+    plt.bar(case_labels, field_r2_list)
+    plt.xlabel("Case index")
+    plt.ylabel("Full-field R$^2$")
+    plt.title("Decoded full-field R$^2$ per case (Sg)")
+    plt.ylim(0.0, 1.0)
+    plt.tight_layout()
+    plt.savefig("Results/Sg_full_field_R2_per_case.png",
+                dpi=300, bbox_inches='tight')
+    plt.close()
     print("Processing completed for all cases.")
 
 
